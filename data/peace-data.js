@@ -12,7 +12,7 @@
 window.PEACE_DATA = {
 
   /* Date shown as "Last updated" on the Data Hub and footer (YYYY-MM-DD) */
-  updated: '2026-10-30',
+  updated: '2026-12-11',
 
   /* ---------------------------------------------------------------
      Country names (ISO 3166-1 alpha-2 codes, used for flags too)
@@ -28,7 +28,11 @@ window.PEACE_DATA = {
     au: { en: 'Australia',      zh: '澳洲' },
     ca: { en: 'Canada',         zh: '加拿大' },
     my: { en: 'Malaysia',       zh: '馬來西亞' },
-    ch: { en: 'Switzerland',    zh: '瑞士' }
+    ch: { en: 'Switzerland',    zh: '瑞士' },
+    de: { en: 'Germany',        zh: '德國' },
+    hu: { en: 'Hungary',        zh: '匈牙利' },
+    sg: { en: 'Singapore',      zh: '新加坡' },
+    th: { en: 'Thailand',       zh: '泰國' }
   },
 
   /* ---------------------------------------------------------------
@@ -95,6 +99,76 @@ window.PEACE_DATA = {
       position_en: 'Head of Emergency Medical Services', position_zh: '救護部門總負責人',
       dept_en: 'Rettungsdienst (Ambulance Service)', dept_zh: '救護部門（Rettungsdienst）',
       inst_en: 'Spital Thurgau AG', inst_zh: '圖爾高州立醫院集團（Spital Thurgau AG）'
+    },
+    {
+      country: 'ch', role: 'nc',
+      name: 'Dr. Philipp Dahlmann',
+      position_en: '', position_zh: '',
+      dept_en: '', dept_zh: '',
+      inst_en: 'Deggendorf Institute of Technology (TH Deggendorf)', inst_zh: '德根多夫應用科技大學（TH Deggendorf）'
+    },
+    {
+      country: 'sa', role: 'nc',
+      name: 'Dr. Talal Alshammari',
+      position_en: '', position_zh: '',
+      dept_en: '', dept_zh: '',
+      inst_en: 'Imam Abdulrahman Bin Faisal University', inst_zh: '伊瑪目阿卜杜勒拉曼·本·費薩爾大學'
+    },
+    {
+      country: 'au', role: 'nc',
+      name: 'Assoc. Prof. Linda Ross',
+      position_en: 'Associate Professor', position_zh: '副教授',
+      dept_en: '', dept_zh: '',
+      inst_en: 'Australian Catholic University', inst_zh: '澳洲天主教大學'
+    },
+    {
+      country: 'us', role: 'nc',
+      name: 'Prof. Justin Hunter',
+      position_en: 'Professor', position_zh: '教授',
+      dept_en: '', dept_zh: '',
+      inst_en: 'Oklahoma State University', inst_zh: '奧克拉荷馬州立大學'
+    },
+    {
+      country: 'jp', role: 'nc',
+      name: 'Prof. Hideharu Tanaka',
+      position_en: 'Professor', position_zh: '教授',
+      dept_en: '', dept_zh: '',
+      inst_en: 'Kokushikan University', inst_zh: '國士館大學'
+    },
+    {
+      country: 'kr', role: 'nc',
+      name: 'Prof. Sungwoo Moon',
+      position_en: 'Professor', position_zh: '教授',
+      dept_en: 'Department of Emergency Medicine', dept_zh: '急診醫學科',
+      inst_en: 'Korea University Ansan Hospital', inst_zh: '高麗大學安山醫院'
+    },
+    {
+      country: 'sg', role: 'nc',
+      name: 'Dr. Gayathri Devi Nadarajan',
+      position_en: 'Senior Consultant, Emergency Medicine', position_zh: '急診醫學資深主治醫師',
+      dept_en: 'Singapore General Hospital', dept_zh: '新加坡中央醫院',
+      inst_en: 'Duke-NUS Medical School', inst_zh: '杜克－新加坡國立大學醫學院'
+    },
+    {
+      country: 'th', role: 'nc',
+      name: 'Dr. Chunlanee Sangketchon',
+      position_en: '', position_zh: '',
+      dept_en: '', dept_zh: '',
+      inst_en: 'Navamindradhiraj University', inst_zh: '納瓦明達提拉大學（Navamindradhiraj University）'
+    },
+    {
+      country: 'de', role: 'nc',
+      name: 'Prof. Patrick Ristau',
+      position_en: 'Professor', position_zh: '教授',
+      dept_en: '', dept_zh: '',
+      inst_en: 'Deggendorf Institute of Technology (TH Deggendorf)', inst_zh: '德根多夫應用科技大學（TH Deggendorf）'
+    },
+    {
+      country: 'hu', role: 'nc',
+      name: 'Dr. Attila Pandur',
+      position_en: '', position_zh: '',
+      dept_en: '', dept_zh: '',
+      inst_en: 'University of Pécs', inst_zh: '佩奇大學'
     }
   ],
 
@@ -120,6 +194,11 @@ window.PEACE_DATA = {
       date: '2026-10-30', type: 'site',
       text_en: 'Switzerland joins the consortium — Sascha Janssen (Spital Thurgau AG) appointed National Coordinator.',
       text_zh: '瑞士加入研究聯盟，由 Sascha Janssen（Spital Thurgau AG）擔任國家協調人。'
+    },
+    {
+      date: '2026-12-11', type: 'site',
+      text_en: 'Consortium expands to 13 countries — new national coordinators join from Saudi Arabia, Switzerland, Australia, the United States, Japan, South Korea, Singapore, Thailand, Germany and Hungary.',
+      text_zh: '研究聯盟擴展至 13 國：沙烏地阿拉伯、瑞士、澳洲、美國、日本、南韓、新加坡、泰國、德國、匈牙利新增國家協調人。'
     }
   ]
 };
