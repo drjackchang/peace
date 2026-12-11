@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PEACE Study · Kick-off meeting availability</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#002147;--blue:#1a5276;--teal:#1a6b6b;--bg:#f5f7f9;--card:#fff;--ink:#1f2a37;--muted:#5b6b7f;--line:#dde3ea;--yes:#1f7a4d;--maybe:#b7791f;--no:#94a3b8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Open Sans',system-ui,sans-serif}
+h1,h2{font-family:Merriweather,Georgia,serif;color:var(--navy);margin:0;line-height:1.25}
+.top{background:var(--navy);color:#fff;padding:28px max(5vw,16px) 32px}
+.top h1{color:#fff;font-size:clamp(24px,4vw,34px)}
+.top p{color:#a9c1d6;margin:8px 0 0;max-width:62ch}
+.top a{color:#7ec8e3}
+.wrap{max-width:820px;margin:0 auto;padding:24px max(4vw,16px) 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:18px}
+label.f{display:block;font-weight:700;margin-bottom:6px}
+select,input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);min-height:44px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:600px){.row2{grid-template-columns:minmax(0,1fr)}}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+.slot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.slot:first-of-type{border-top:0}
+.when b{display:block;font-size:18px;color:var(--navy)}
+.when small{color:var(--muted);font-size:13px}
+.off{display:inline-block;font-size:12px;color:#8a4b14;background:#fbeee0;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{font:inherit;font-size:14px;font-weight:600;border:0;background:#fff;color:var(--muted);min-width:64px;min-height:44px;padding:0 10px;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true][data-v=yes]{background:var(--yes);color:#fff}
+.seg button[aria-pressed=true][data-v=maybe]{background:var(--maybe);color:#fff}
+.seg button[aria-pressed=true][data-v=no]{background:var(--no);color:#fff}
+@media(max-width:520px){.slot{grid-template-columns:minmax(0,1fr)}.seg button{flex:1}}
+.btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:700;min-height:48px;padding:0 22px;border-radius:10px;border:0;cursor:pointer;text-decoration:none}
+.primary{background:var(--navy);color:#fff}.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-size:14px;margin:14px 0 0}
+.msg{margin-top:10px;font-weight:600;color:var(--teal)}
+:focus-visible{outline:3px solid #7ec8e3;outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Kick-off meeting — when can you join?</h1>
+  <p>We are holding one 60-minute online kick-off (Google Meet) before the holidays to introduce the PEACE Study, agree on site tasks, and form working groups. The same agenda runs in two time windows so that every time zone is covered. Please mark your availability by <strong>Monday 14 December 2026</strong>.</p>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <div class="row2">
+      <div>
+        <label class="f" for="who">Your name</label>
+        <select id="who"></select>
+        <input type="text" id="whoOther" placeholder="Your name and country" hidden style="margin-top:8px">
+      </div>
+      <div>
+        <label class="f" for="tz">Your time zone</label>
+        <select id="tz"></select>
+        <p class="hint">Times below are shown in this time zone.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:20px;margin-bottom:4px">Proposed times</h2>
+    <p class="hint" style="margin:0 0 6px">Mark each slot: <b>Yes</b>, <b>If needed</b>, or <b>No</b>. Slots outside 07:00–23:00 your time are flagged.</p>
+    <div id="slots"></div>
+  </section>
+
+  <section class="card">
+    <label class="f" for="note">Anything else? (optional)</label>
+    <textarea id="note" rows="3" placeholder="e.g. another time that suits you, a colleague who should join"></textarea>
+    <div class="actions">
+      <a class="btn primary" id="send" href="#">Email my availability</a>
+      <button class="btn ghost" id="copy" type="button">Copy as text</button>
+    </div>
+    <p class="hint">Sends to <strong>yutung@ntunhs.edu.tw</strong>. If your email app does not open, copy the text and email it to that address.</p>
+    <p class="msg" id="msg" role="status"></p>
+    <pre id="out" hidden></pre>
+  </section>
+</main>
+
+<script>
+{
+  const PEOPLE = ['Yu-Tung (Jack) Chang — Taiwan','Brett Williams — Saudi Arabia','Talal Alshammari — Saudi Arabia','Ala\'a Oteir — Jordan',
+    'Sascha Janssen — Switzerland','Philipp Dahlmann — Switzerland','Patrick Ristau — Germany','Attila Pandur — Hungary',
+    'Linda Ross — Australia','Kylie Kendrick — Australia','Justin Hunter — United States','Hideharu Tanaka — Japan',
+    'Sungwoo Moon — South Korea','Sarah Karim — Malaysia','Gayathri Devi Nadarajan — Singapore','Chunlanee Sangketchon — Thailand'];
+  const ZONES = [['Asia/Taipei','Taiwan'],['Asia/Riyadh','Saudi Arabia'],['Asia/Amman','Jordan'],['Europe/Zurich','Switzerland'],
+    ['Europe/Berlin','Germany'],['Europe/Budapest','Hungary'],['Australia/Melbourne','Australia — Melbourne'],['Australia/Sydney','Australia — Sydney'],
+    ['Australia/Brisbane','Australia — Brisbane'],['America/Chicago','United States — Central'],['Asia/Tokyo','Japan'],['Asia/Seoul','South Korea'],
+    ['Asia/Kuala_Lumpur','Malaysia'],['Asia/Singapore','Singapore'],['Asia/Bangkok','Thailand']];
+  /* slot start times in UTC: 07:00 UTC = 15:00 Taipei (window A), 14:00 UTC = 22:00 Taipei (window B) */
+  const DAYS = ['2026-12-15','2026-12-16','2026-12-17','2026-12-21','2026-12-22'];
+  const SLOTS = [];
+  DAYS.forEach(d => { SLOTS.push(d + 'T07:00:00Z'); SLOTS.push(d + 'T14:00:00Z'); });
+  const ans = {};
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  $('#who').innerHTML = '<option value="">Select…</option>' + PEOPLE.map(p => '<option>' + esc(p) + '</option>').join('') + '<option value="__other">Someone else…</option>';
+  let local = 'UTC';
+  try { local = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'; } catch (e) {}
+  const zl = ZONES.slice();
+  if (!zl.some(z => z[0] === local)) zl.unshift([local, 'This device']);
+  $('#tz').innerHTML = zl.map(z => '<option value="' + esc(z[0]) + '">' + esc(z[1] + ' (' + z[0] + ')') + '</option>').join('');
+  $('#tz').value = local;
+
+  const fmt = (iso, tz, opt) => new Intl.DateTimeFormat('en-GB', Object.assign({ timeZone: tz }, opt)).format(new Date(iso));
+  const hourIn = (iso, tz) => Number(new Intl.DateTimeFormat('en-GB', { timeZone: tz, hour: '2-digit', hourCycle: 'h23' }).format(new Date(iso)));
+  const label = (iso, tz) => fmt(iso, tz, { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + fmt(iso, tz, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+
+  function render() {
+    const tz = $('#tz').value;
+    $('#slots').innerHTML = SLOTS.map((s, i) => {
+      const h = hourIn(s, tz), off = h < 7 || h >= 23;
+      const v = ans[s] || '';
+      const b = (val, txt) => '<button type="button" data-i="' + i + '" data-v="' + val + '" aria-pressed="' + (v === val) + '">' + txt + '</button>';
+      return '<div class="slot"><div class="when"><b>' + esc(label(s, tz)) + (off ? '<span class="off">outside working hours</span>' : '') + '</b>' +
+        '<small>Taipei ' + esc(label(s, 'Asia/Taipei')) + ' · UTC ' + esc(label(s, 'UTC')) + '</small></div>' +
+        '<div class="seg" role="group" aria-label="Availability">' + b('yes', 'Yes') + b('maybe', 'If needed') + b('no', 'No') + '</div></div>';
+    }).join('');
+  }
+
+  function text() {
+    const tz = $('#tz').value;
+    const who = $('#who').value === '__other' ? $('#whoOther').value.trim() : $('#who').value;
+    const word = { yes: 'YES', maybe: 'IF NEEDED', no: 'NO' };
+    const lines = SLOTS.map(s => '- ' + label(s, tz) + ' (' + tz + ') / Taipei ' + label(s, 'Asia/Taipei') + ': ' + (word[ans[s]] || '—'));
+    const note = $('#note').value.trim();
+    return 'PEACE Study kick-off — availability\nName: ' + (who || '(not given)') + '\nTime zone: ' + tz + '\n\n' + lines.join('\n') + (note ? '\n\nNote: ' + note : '');
+  }
+
+  $('#slots').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-i]'); if (!btn) return;
+    const s = SLOTS[Number(btn.dataset.i)];
+    ans[s] = ans[s] === btn.dataset.v ? '' : btn.dataset.v;
+    render();
+  });
+  $('#tz').addEventListener('change', render);
+  $('#who').addEventListener('change', () => { $('#whoOther').hidden = $('#who').value !== '__other'; });
+  $('#send').addEventListener('click', e => {
+    const t = text();
+    $('#send').href = 'mailto:yutung@ntunhs.edu.tw?subject=' + encodeURIComponent('PEACE kick-off availability') + '&body=' + encodeURIComponent(t);
+    $('#out').textContent = t; $('#out').hidden = false;
+  });
+  $('#copy').addEventListener('click', () => {
+    const t = text(); $('#out').textContent = t; $('#out').hidden = false;
+    const done = ok => { $('#msg').textContent = ok ? 'Copied. Paste it into an email to yutung@ntunhs.edu.tw.' : 'Select the text below and copy it.'; };
+    try { navigator.clipboard.writeText(t).then(() => done(true), () => done(false)); } catch (err) { done(false); }
+  });
+  render();
+}
+</script>
+</body>
+</html>
