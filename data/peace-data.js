@@ -12,7 +12,7 @@
 window.PEACE_DATA = {
 
   /* Date shown as "Last updated" on the Data Hub and footer (YYYY-MM-DD) */
-  updated: '2026-12-11',
+  updated: '2026-12-12',
 
   /* ---------------------------------------------------------------
      Country names (ISO 3166-1 alpha-2 codes, used for flags too)
@@ -64,6 +64,13 @@ window.PEACE_DATA = {
       position_en: '', position_zh: '',
       dept_en: 'College of Health Technology', dept_zh: '健康科技學院',
       inst_en: 'National Taipei University of Nursing and Health Sciences', inst_zh: '國立臺北護理健康大學'
+    },
+    {
+      country: 'tw', role: 'nc',
+      name: 'Dr. Chen-Ling Tang',
+      position_en: 'Attending Surgeon, Trauma and Surgical Critical Care', position_zh: '外傷及重症外科主治醫師',
+      dept_en: 'Kaohsiung Medical University Hospital', dept_zh: '高雄醫學大學附設中和紀念醫院',
+      inst_en: 'Kaohsiung Medical University', inst_zh: '高雄醫學大學'
     },
     {
       country: 'sa', role: 'pi',
