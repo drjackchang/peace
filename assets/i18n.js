@@ -34,8 +34,8 @@ window.PEACE_I18N = {
     g_out_l: 'Outcomes', g_out: 'CPR decision (initiate vs. withhold), moral distress intensity (MDS-EMS), legal confidence, perceived systemic barriers',
 
     cta_h3: 'Are you an EMS provider? We need your voice.',
-    cta_p: 'The survey takes 8–10 minutes and is fully anonymous. Available in 5 languages.',
-    pill_time: '8–10 min',
+    cta_p: 'The survey takes 12–15 minutes and is fully anonymous. Available in 5 languages.',
+    pill_time: '12–15 min',
     pill_anon: 'Anonymous',
     pill_irb: 'IRB ECKIRB1150308',
     cta_btn: 'Take the survey',
@@ -116,7 +116,7 @@ window.PEACE_I18N = {
     footer_data: 'Data strictly restricted to approved academic analysis.',
     footer_contact: 'Contact',
     footer_copy: '© 2026 PEACE Study Global Consortium. All rights reserved.',
-    mcta_meta: '8–10 min · anonymous',
+    mcta_meta: '12–15 min · anonymous',
     mcta_btn: 'Take the survey',
     colon: ': '
   },
@@ -155,8 +155,8 @@ window.PEACE_I18N = {
     g_out_l: '結果指標', g_out: 'CPR 決策（施行 vs. 不施行）、道德困擾強度（MDS-EMS）、法律信心、系統性障礙',
 
     cta_h3: '您是院前急救人員嗎？我們需要您的聲音。',
-    cta_p: '問卷約需 8–10 分鐘，完全匿名，提供 5 種語言版本。',
-    pill_time: '8–10 分鐘',
+    cta_p: '問卷約需 12–15 分鐘，完全匿名，提供 5 種語言版本。',
+    pill_time: '12–15 分鐘',
     pill_anon: '完全匿名',
     pill_irb: '倫審字號 ECKIRB1150308',
     cta_btn: '立即填寫問卷',
@@ -237,7 +237,7 @@ window.PEACE_I18N = {
     footer_data: '資料嚴格限用於核准之學術分析。',
     footer_contact: '聯絡',
     footer_copy: '© 2026 PEACE 研究全球聯盟。版權所有。',
-    mcta_meta: '8–10 分鐘・完全匿名',
+    mcta_meta: '12–15 分鐘・完全匿名',
     mcta_btn: '填寫問卷',
     colon: '：'
   }
