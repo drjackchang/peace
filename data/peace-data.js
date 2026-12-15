@@ -12,7 +12,7 @@
 window.PEACE_DATA = {
 
   /* Date shown as "Last updated" on the Data Hub and footer (YYYY-MM-DD) */
-  updated: '2026-12-12',
+  updated: '2026-12-15',
 
   /* ---------------------------------------------------------------
      Country names (ISO 3166-1 alpha-2 codes, used for flags too)
@@ -46,7 +46,9 @@ window.PEACE_DATA = {
   groups: [
     { id: 'A', name_en: 'Confucian',       name_zh: '儒家文化圈', countries: ['tw', 'kr', 'jp'],       target: 300, n: null },
     { id: 'B', name_en: 'Middle Eastern',  name_zh: '中東文化圈', countries: ['sa', 'jo'],             target: 300, n: null },
-    { id: 'C', name_en: 'Western Control', name_zh: '西方對照組', countries: ['gb', 'us', 'au', 'ca'], target: 300, n: null }
+    { id: 'C', name_en: 'Western Control', name_zh: '西方對照組', countries: ['gb', 'us', 'au', 'ca'], target: 300, n: null },
+    { id: 'D', name_en: 'Continental European', name_zh: '歐陸文化圈', countries: ['ch', 'de', 'hu'],   target: 300, n: null },
+    { id: 'E', name_en: 'Southeast Asian',  name_zh: '東南亞文化圈', countries: ['my', 'sg', 'th'],     target: 300, n: null }
   ],
 
   /* ---------------------------------------------------------------

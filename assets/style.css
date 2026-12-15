@@ -20,6 +20,8 @@
   --grp-a: #1a5276;  --grp-a-bg: #eef4fb;
   --grp-b: #2e6b3a;  --grp-b-bg: #eef6ef;
   --grp-c: #8a6418;  --grp-c-bg: #f8f3e8;
+  --grp-d: #8a3b5c;  --grp-d-bg: #f8ecf1;
+  --grp-e: #136b6b;  --grp-e-bg: #e8f4f4;
 
   --st-recruiting: #1f7a4d;
   --st-onboarding: #b7791f;
@@ -257,6 +259,8 @@ a { color: var(--blue); }
 .g-A { --g: var(--grp-a); --gbg: var(--grp-a-bg); }
 .g-B { --g: var(--grp-b); --gbg: var(--grp-b-bg); }
 .g-C { --g: var(--grp-c); --gbg: var(--grp-c-bg); }
+.g-D { --g: var(--grp-d); --gbg: var(--grp-d-bg); }
+.g-E { --g: var(--grp-e); --gbg: var(--grp-e-bg); }
 .fi { width: 1.35em; line-height: 1em; border-radius: 2px; box-shadow: 0 0 0 1px rgba(0,0,0,.08); flex-shrink: 0; }
 
 /* ── Framework: vignettes ──────────────────────────── */

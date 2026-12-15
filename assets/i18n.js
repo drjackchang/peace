@@ -29,7 +29,7 @@ window.PEACE_I18N = {
     about_obj: '<strong>Study objective</strong> To investigate and compare the decision-making patterns of prehospital EMS providers across different countries and cultural contexts when facing end-of-life care conflict scenarios, and to measure the frequency and intensity of associated moral distress.',
     about_h3c: 'Study design at a glance',
     g_design_l: 'Design', g_design: 'Cross-national, multi-center web-based survey',
-    g_pop_l: 'Participants', g_pop: 'Frontline prehospital EMS providers in three cultural blocks',
+    g_pop_l: 'Participants', g_pop: 'Frontline prehospital EMS providers in five cultural blocks',
     g_vig_l: 'Vignettes', g_vig: 'Three standardized end-of-life conflict scenarios',
     g_out_l: 'Outcomes', g_out: 'CPR decision (initiate vs. withhold), moral distress intensity (MDS-EMS), legal confidence, perceived systemic barriers',
 
@@ -42,8 +42,8 @@ window.PEACE_I18N = {
 
     fw_kicker: 'Methodology',
     fw_h2: 'Research framework',
-    fw_p1: 'This study employs a cross-national, multi-center web-based survey design. Participants are stratified into three major cultural cohorts to examine how distinct societal frameworks—such as family-centric filial piety versus individual patient autonomy—alter clinical decision paths.',
-    fw_blocks_h3: 'Three cultural blocks',
+    fw_p1: 'This study employs a cross-national, multi-center web-based survey design. Participants are stratified into five cultural cohorts to examine how distinct societal frameworks—such as family-centric filial piety versus individual patient autonomy—alter clinical decision paths.',
+    fw_blocks_h3: 'Five cultural blocks',
     fw_vig_h3: 'Core clinical vignettes',
     fw_vig_p: 'The experimental core features three standardized, realistic clinical dilemmas. Select a scenario to view its structural parameters and the ethical tension being examined.',
     fw_s1_num: 'Scenario 1', fw_s1_title: 'Valid DNACPR vs. family',
@@ -79,8 +79,8 @@ window.PEACE_I18N = {
 
     dh_kicker: 'Recruitment',
     dh_h2: 'Data hub',
-    dh_p1: 'To ensure robust statistical power for multivariate modeling (ANOVAs and multiple logistic regression), the study requires a minimum of <strong>300 valid responses per cultural block</strong>. The overall global recruitment target is <strong>1,000–1,500</strong> frontline participants.',
-    dh_stat_target: '1,000–1,500',
+    dh_p1: 'To ensure robust statistical power for multivariate modeling (ANOVAs and multiple logistic regression), the study requires a minimum of <strong>300 valid responses per cultural block</strong>. The overall global recruitment target is <strong>at least 1,500</strong> frontline participants.',
+    dh_stat_target: '1,500+',
     dh_stat_target_l: 'Global recruitment target',
     dh_stat_sites_l: 'Countries in the network',
     dh_stat_active_l: 'Actively recruiting',
@@ -149,7 +149,7 @@ window.PEACE_I18N = {
     about_obj: '<strong>研究目的</strong>比較不同國家與文化背景的院前 EMS 人員，在面對臨終照護衝突情境時的決策模式，並量測相關道德困擾的頻率與強度。',
     about_h3c: '研究設計摘要',
     g_design_l: '設計', g_design: '跨國多中心網路問卷調查',
-    g_pop_l: '對象', g_pop: '三大文化區塊之第一線院前緊急救護人員',
+    g_pop_l: '對象', g_pop: '五大文化區塊之第一線院前緊急救護人員',
     g_vig_l: '情境', g_vig: '三個標準化臨終衝突情境',
     g_out_l: '結果指標', g_out: 'CPR 決策（施行 vs. 不施行）、道德困擾強度（MDS-EMS）、法律信心、系統性障礙',
 
@@ -162,8 +162,8 @@ window.PEACE_I18N = {
 
     fw_kicker: '研究方法',
     fw_h2: '研究架構',
-    fw_p1: '本研究採跨國多中心網路問卷設計，將受試者依文化背景區分為三大群組，以探討不同社會框架（如以家族為核心的孝道文化 vs. 個人病患自主權）如何影響臨床決策路徑。',
-    fw_blocks_h3: '三大文化區塊',
+    fw_p1: '本研究採跨國多中心網路問卷設計，將受試者依文化背景區分為五大群組，以探討不同社會框架（如以家族為核心的孝道文化 vs. 個人病患自主權）如何影響臨床決策路徑。',
+    fw_blocks_h3: '五大文化區塊',
     fw_vig_h3: '核心臨床情境劇本',
     fw_vig_p: '研究核心共設計三個標準化、高擬真度的臨床倫理困境。請點選情境以檢視其結構參數及所探討的倫理張力。',
     fw_s1_num: '情境一', fw_s1_title: '有效 DNACPR vs. 家屬意見',
@@ -199,8 +199,8 @@ window.PEACE_I18N = {
 
     dh_kicker: '收案',
     dh_h2: '收案進度',
-    dh_p1: '為確保多變量模型（ANOVA 及多元羅吉斯迴歸）的統計檢力，本研究每個文化區塊至少須蒐集 <strong>300 份有效問卷</strong>。全球收案總目標為 <strong>1,000–1,500</strong> 名第一線參與者。',
-    dh_stat_target: '1,000–1,500',
+    dh_p1: '為確保多變量模型（ANOVA 及多元羅吉斯迴歸）的統計檢力，本研究每個文化區塊至少須蒐集 <strong>300 份有效問卷</strong>。全球收案總目標為 <strong>至少 1,500</strong> 名第一線參與者。',
+    dh_stat_target: '1,500+',
     dh_stat_target_l: '全球收案目標',
     dh_stat_sites_l: '合作國家',
     dh_stat_active_l: '收案中國家',
