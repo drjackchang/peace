@@ -184,7 +184,7 @@ window.PEACE_DATA = {
   /* ---------------------------------------------------------------
      Study log — newest first is NOT required, the page sorts by date.
        date : 'YYYY', 'YYYY-MM' or 'YYYY-MM-DD'
-       type : 'ethics' | 'site' | 'language' | 'recruitment' |
+       type : 'ethics' | 'site' | 'consortium' | 'language' | 'recruitment' |
               'presentation' | 'publication'
        link : optional URL
      --------------------------------------------------------------- */
@@ -208,6 +208,26 @@ window.PEACE_DATA = {
       date: '2026-12-11', type: 'site',
       text_en: 'Consortium expands to 13 countries — new national coordinators join from Saudi Arabia, Switzerland, Australia, the United States, Japan, South Korea, Singapore, Thailand, Germany and Hungary.',
       text_zh: '研究聯盟擴展至 13 國：沙烏地阿拉伯、瑞士、澳洲、美國、日本、南韓、新加坡、泰國、德國、匈牙利新增國家協調人。'
+    },
+    {
+      date: '2026-12-12', type: 'site',
+      text_en: 'Dr Chen-Ling Tang (Kaohsiung Medical University) joins as National Coordinator for Taiwan.',
+      text_zh: '高雄醫學大學唐貞綾醫師加入，擔任台灣國家協調人。'
+    },
+    {
+      date: '2026-12-14', type: 'consortium',
+      text_en: 'National coordinators invited to the consortium kick-off meeting; availability poll opened.',
+      text_zh: '邀請各國協調人參加研究聯盟啟動會議，並開放時間調查。'
+    },
+    {
+      date: '2026-12-15', type: 'consortium',
+      text_en: 'Sites organised into five cultural blocks, adding D (Continental European) and E (Southeast Asian); global recruitment target set at 1,500+.',
+      text_zh: '參與國家重新歸為五大文化區塊，新增 D（歐陸文化圈）與 E（東南亞文化圈）；全球收案目標調整為 1,500 份以上。'
+    },
+    {
+      date: '2026-12-15', type: 'language',
+      text_en: 'Online survey updated for all 13 countries; German, Hungarian and Thai draft translations prepared for review by national coordinators.',
+      text_zh: '線上問卷更新為 13 國版本；德文、匈牙利文、泰文翻譯初稿完成，待各國協調人審閱。'
     }
   ]
 };
