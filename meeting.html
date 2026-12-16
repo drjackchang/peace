@@ -41,6 +41,13 @@ select,input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-size:14px;margin:14px 0 0}
 .msg{margin-top:10px;font-weight:600;color:var(--teal)}
+.dt{padding:14px 0;border-top:1px solid var(--line)}
+.dt.pick{background:#eaf4f3;margin:0 -12px;padding:14px 12px;border-radius:8px;border-top-color:transparent}
+.dt h3{margin:0;font-size:17px;color:var(--navy)}
+.dt h3 .tag{margin:0 0 0 8px;vertical-align:2px}
+.dt .tm{margin:2px 0 8px;font-size:14px;color:var(--muted)}
+.dt dl{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 10px;margin:0;font-size:15px}
+.dt dt,.dt dd{margin:0}
 .scroll{overflow-x:auto;margin:0 -8px;padding:0 8px}
 .grid{border-collapse:separate;border-spacing:0;font-size:13px;width:100%;min-width:770px}
 .grid th,.grid td{padding:7px 5px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
@@ -121,6 +128,12 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
     <h2 style="font-size:20px;margin-bottom:4px">Who meets when</h2>
     <p class="hint" id="resNote" style="margin:0 0 18px"></p>
     <div id="sessions"></div>
+  </section>
+
+  <section class="card" id="dates">
+    <h2 style="font-size:20px;margin-bottom:4px">Who can join on each date</h2>
+    <p class="hint" style="margin:0 0 10px">Everyone who has replied, from all regions, for every proposed time. The two proposed sessions above are marked.</p>
+    <div id="byDate"></div>
   </section>
 
   <section class="card">
@@ -222,6 +235,13 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
     const pick = s => SESSIONS.findIndex(x => x.slot === s);
     const cls = s => pick(s) >= 0 ? ' class="pick"' : '';
     const short = { Y: 'Yes', M: 'If needed', N: 'No', '-': 'Not asked', O: 'Other', W: '—' };
+    $('#byDate').innerHTML = SLOTS.map((s, i) => {
+      const who = k => replied.filter(p => p.r[i] === k).map(p => esc(p.name) + ' (' + esc(p.country) + ' ' + hm(s, p.tz) + ')').join(', ');
+      const line = (k, t) => who(k) ? '<dt><span class="st ' + k + '">' + t + '</span></dt><dd>' + who(k) + '</dd>' : '';
+      return '<div class="dt' + (pick(s) >= 0 ? ' pick' : '') + '"><h3>' + esc(day(s, 'Asia/Taipei')) + (pick(s) >= 0 ? '<span class="tag">Session ' + (pick(s) + 1) + '</span>' : '') + '</h3>' +
+        '<p class="tm">Taiwan <b>' + hm(s, 'Asia/Taipei') + '</b> · Saudi Arabia <b>' + hm(s, 'Asia/Riyadh') + '</b> · your local time <b>' + (day(s, tz) !== day(s, 'Asia/Taipei') ? esc(day(s, tz)) + ' ' : '') + hm(s, tz) + '</b></p>' +
+        '<dl>' + line('Y', 'Yes') + line('M', 'If needed') + line('N', 'No') + line('O', 'Other') + line('-', 'Not asked') + '</dl></div>';
+    }).join('');
     const regions = [HOST.region].concat(...SESSIONS.map(x => x.regions));
     $('#results').innerHTML = '<table class="grid"><thead><tr><th scope="col">Taiwan (bold)<br>Saudi Arabia</th>' +
       SLOTS.map(s => '<th scope="col"' + cls(s) + '>' + (pick(s) >= 0 ? '<span class="tag">Session ' + (pick(s) + 1) + '</span><br>' : '') + esc(day(s, 'Asia/Taipei')) + '<b>' + hm(s, 'Asia/Taipei') + '</b>' + hm(s, 'Asia/Riyadh') + '</th>').join('') + '</tr></thead><tbody>' +
