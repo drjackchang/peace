@@ -60,7 +60,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
 .ppl .reg td{font-weight:700;color:var(--teal);font-size:13px;padding:14px 0 5px}
 .ppl .t{white-space:nowrap;font-variant-numeric:tabular-nums}
 .st{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px}
-.st.Y{color:#14603a;background:#d5ecdf}.st.M{color:#7a4d0c;background:#fbeed3}.st.N{color:#475569;background:#e2e8f0}
+.st.Y{color:#14603a;background:#d5ecdf}.st.M{color:#7a4d0c;background:#fbeed3}.st.O{color:#7a4d0c;background:#fbeed3}.st.N{color:#475569;background:#e2e8f0}
 .st.W{color:var(--muted);font-weight:600;padding-left:0}
 @media(max-width:520px){.three b{font-size:15px}.three div{padding:8px}}
 .cnt{font-size:13px;color:var(--muted);margin-top:4px}
@@ -136,18 +136,18 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
   const SLOTS = [];
   DAYS.forEach(d => { SLOTS.push(d + 'T07:00:00Z'); SLOTS.push(d + 'T14:00:00Z'); });
   /* Replies received by email. One letter per entry in SLOTS, in order:
-     Y = yes, M = if needed, N = no, - = not asked. Empty string = no reply yet. */
-  const UPDATED = '15 December 2026';
+     Y = yes, M = if needed, N = no, - = not asked, O = offered another time instead (say which in note). Empty string = no reply yet. */
+  const UPDATED = '16 December 2026';
   const TEAM = [
     { region: 'Asia-Pacific', name: 'Chen-Ling Tang', country: 'Taiwan', tz: 'Asia/Taipei', r: 'NYNMYNMY' },
     { region: 'Asia-Pacific', name: 'Sungwoo Moon', country: 'South Korea', tz: 'Asia/Seoul', r: 'MMMMMMYN' },
     { region: 'Asia-Pacific', name: 'Hideharu Tanaka', country: 'Japan', tz: 'Asia/Tokyo', r: '' },
     { region: 'Asia-Pacific', name: 'Sarah Karim', country: 'Malaysia', tz: 'Asia/Kuala_Lumpur', r: '' },
     { region: 'Asia-Pacific', name: 'Gayathri Devi Nadarajan', country: 'Singapore', tz: 'Asia/Singapore', r: '' },
-    { region: 'Asia-Pacific', name: 'Chunlanee Sangketchon', country: 'Thailand', tz: 'Asia/Bangkok', r: '' },
+    { region: 'Asia-Pacific', name: 'Chunlanee Sangketchon', country: 'Thailand', tz: 'Asia/Bangkok', r: 'OOOOOOOO', note: 'Offered 22 or 23 Dec, 09:00–12:00 local time' },
     { region: 'Asia-Pacific', name: 'Kylie Kendrick', country: 'Australia', tz: 'Australia/Melbourne', r: '' },
     { region: 'Middle East', name: 'Talal Alshammari', country: 'Saudi Arabia', tz: 'Asia/Riyadh', r: '' },
-    { region: 'Middle East', name: 'Ala\'a Oteir', country: 'Jordan', tz: 'Asia/Amman', r: '' },
+    { region: 'Middle East', name: 'Ala\'a Oteir', country: 'Jordan', tz: 'Asia/Amman', r: 'MNNNYNYN' },
     { region: 'Europe', name: 'Patrick Ristau', country: 'Germany', tz: 'Europe/Berlin', r: 'NNNYMNMM' },
     { region: 'Europe', name: 'Sascha Janssen', country: 'Switzerland', tz: 'Europe/Zurich', r: '' },
     { region: 'Europe', name: 'Philipp Dahlmann', country: 'Switzerland', tz: 'Europe/Zurich', r: '' },
@@ -194,24 +194,24 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
 
   function renderResults() {
     const tz = $('#tz').value, replied = TEAM.filter(p => p.r);
-    const word = { Y: 'Yes', M: 'If needed', N: 'No', '-': 'Not asked', W: 'No reply yet' };
+    const word = { Y: 'Yes', M: 'If needed', N: 'No', '-': 'Not asked', O: 'Other time', W: 'No reply yet' };
     $('#resNote').textContent = 'Proposed grouping by time zone, not confirmed yet. ' + replied.length + ' of ' + TEAM.length + ' invited colleagues have replied (updated ' + UPDATED + ').';
     $('#sessions').innerHTML = SESSIONS.map(x => {
       const i = SLOTS.indexOf(x.slot);
       const row = p => { const k = p.host ? 'Y' : p.r ? p.r[i] : 'W';
-        return '<tr><td>' + esc(p.name) + '<small>' + esc(p.country) + '</small></td><td class="t">' + esc(label(x.slot, p.tz)) + '</td><td><span class="st ' + k + '">' + (p.host ? 'Host' : word[k]) + '</span></td></tr>'; };
+        return '<tr><td>' + esc(p.name) + '<small>' + esc(p.country) + '</small></td><td class="t">' + esc(label(x.slot, p.tz)) + '</td><td><span class="st ' + k + '">' + (p.host ? 'Host' : word[k]) + '</span>' + (p.note ? '<small>' + esc(p.note) + '</small>' : '') + '</td></tr>'; };
       const group = g => '<tr class="reg"><td colspan="3">' + esc(g) + '</td></tr>' + [HOST].concat(TEAM).filter(p => p.region === g).map(row).join('');
       return '<div class="sess"><h3>' + esc(x.title) + '</h3>' + three(x.slot, tz) +
         '<table class="ppl"><thead><tr><th>Name</th><th>Their local time</th><th>Can join</th></tr></thead><tbody>' + [HOST.region].concat(x.regions).map(group).join('') + '</tbody></table></div>';
     }).join('');
     $('#results').innerHTML = SLOTS.map((s, i) => {
       const c = k => replied.filter(p => p.r[i] === k).length;
-      const y = c('Y'), m = c('M'), n = c('N'), none = c('-'), all = y + m === replied.length;
+      const y = c('Y'), m = c('M'), n = c('N'), none = c('-'), other = c('O'), all = y + m === replied.length;
       const seg = (cl, k) => k ? '<i class="' + cl + '" style="width:' + (k / replied.length * 100) + '%"></i>' : '';
       return '<div class="res' + (all ? ' best' : '') + '"><div class="when"><b>' + esc(label(s, tz)) + (all ? '<span class="all">works for all replies</span>' : '') + '</b>' +
         '<small>Taipei ' + esc(label(s, 'Asia/Taipei')) + ' · Riyadh ' + esc(label(s, 'Asia/Riyadh')) + '</small></div>' +
         '<div><div class="bar" aria-hidden="true">' + seg('y', y) + seg('m', m) + seg('n', n) + '</div>' +
-        '<div class="cnt">' + y + ' yes · ' + m + ' if needed · ' + n + ' no' + (none ? ' · ' + none + ' not asked' : '') + '</div></div></div>';
+        '<div class="cnt">' + y + ' yes · ' + m + ' if needed · ' + n + ' no' + (none ? ' · ' + none + ' not asked' : '') + (other ? ' · ' + other + ' other time' : '') + '</div></div></div>';
     }).join('');
   }
 
