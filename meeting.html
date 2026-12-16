@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PEACE Study · Kick-off meeting availability</title>
+<title>PEACE Study · Kick-off meeting, 21 and 22 December 2026</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,7 +44,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
 .dt{padding:14px 0;border-top:1px solid var(--line)}
 .dt.pick{background:#eaf4f3;margin:0 -12px;padding:14px 12px;border-radius:8px;border-top-color:transparent}
 .dt h3{margin:0;font-size:17px;color:var(--navy)}
-.dt h3 .tag{margin:0 0 0 8px;vertical-align:2px}
+.sess h3 .tag,.dt h3 .tag{margin:0 0 0 8px;vertical-align:2px}
 .dt .tm{margin:2px 0 8px;font-size:14px;color:var(--muted)}
 .dt dl{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 10px;margin:0;font-size:15px}
 .dt dt,.dt dd{margin:0}
@@ -80,14 +80,16 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
 .st{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px}
 .st.Y{color:#14603a;background:#d5ecdf}.st.M{color:#7a4d0c;background:#fbeed3}.st.O{color:var(--muted);font-weight:600;padding-left:0}.st.N{color:#475569;background:#e2e8f0}
 .st.W{color:var(--muted);font-weight:600;padding-left:0}
-@media(max-width:520px){.three b{font-size:15px}.three div{padding:8px}}
+@media(max-width:520px){.ppl{font-size:13.5px}.ppl .st{font-size:12px;padding:1px 6px}.ppl .st.W{padding:0}.three b{font-size:15px}.three div{padding:8px}}
 :focus-visible{outline:3px solid #7ec8e3;outline-offset:2px}
 </style>
 </head>
 <body>
 <header class="top">
-  <h1>Kick-off meeting — when can you join?</h1>
-  <p>We are holding one 60-minute online kick-off (Google Meet) before the holidays to introduce the PEACE Study, agree on site tasks, and form working groups. The same agenda runs in two time windows so that every time zone is covered. Please mark your availability by <strong>Wednesday 16 December 2026</strong>. <a href="#replies">See who meets when</a></p>
+  <h1>PEACE kick-off meeting: two confirmed sessions</h1>
+  <p>A 60-minute online kick-off (Google Meet) to introduce the PEACE Study, agree on site tasks, and form working groups. Both sessions have the same agenda, so you only need to join one.</p>
+  <p><strong>Session 1, Europe and Americas:</strong> Monday 21 December 2026, Taiwan 22:00 / Saudi Arabia 17:00<br><strong>Session 2, Asia-Pacific and Middle East:</strong> Tuesday 22 December 2026, Taiwan 15:00 / Saudi Arabia 10:00</p>
+  <p><a href="#replies">See your session, local time and the Meet link</a>. Not replied yet? Please mark your availability below or reply to our email.</p>
 </header>
 
 <main class="wrap">
@@ -107,7 +109,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
   </section>
 
   <section class="card">
-    <h2 style="font-size:20px;margin-bottom:4px">Proposed times</h2>
+    <h2 style="font-size:20px;margin-bottom:4px">Not replied yet? Mark your availability</h2>
     <p class="hint" style="margin:0 0 6px">Mark each slot: <b>Yes</b>, <b>If needed</b>, or <b>No</b>. Slots outside 07:00–23:00 your time are flagged.</p>
     <div id="slots"></div>
   </section>
@@ -132,7 +134,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
 
   <section class="card" id="dates">
     <h2 style="font-size:20px;margin-bottom:4px">Who can join on each date</h2>
-    <p class="hint" style="margin:0 0 10px">Everyone who has replied, from all regions. The proposed sessions are marked.</p>
+    <p class="hint" style="margin:0 0 10px">Everyone who has replied, from all regions. The two confirmed sessions are marked.</p>
     <div id="byDate"></div>
   </section>
 
@@ -181,8 +183,8 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
   const HOST = { region: 'Co-PIs', name: 'Jack Yu-Tung Chang', country: 'Taiwan', tz: 'Asia/Taipei', host: true };
   const MEET = 'https://meet.google.com/gnb-xmms-okc'; /* same room for all sessions */
   const SESSIONS = [
-    { title: 'Session 1: Europe and Americas', slot: '2026-12-21T14:00:00Z', backup: '2026-12-23T14:00:00Z', regions: ['Europe', 'Americas'] },
-    { title: 'Session 2: Asia-Pacific and Middle East', slot: '2026-12-22T07:00:00Z', backup: '2026-12-23T07:00:00Z', regions: ['Asia-Pacific', 'Middle East'] }
+    { title: 'Session 1: Europe and Americas', slot: '2026-12-21T14:00:00Z', regions: ['Europe', 'Americas'] },
+    { title: 'Session 2: Asia-Pacific and Middle East', slot: '2026-12-22T07:00:00Z', regions: ['Asia-Pacific', 'Middle East'] }
   ];
   const ans = {};
   const $ = s => document.querySelector(s);
@@ -221,7 +223,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
   function renderResults() {
     const tz = $('#tz').value, replied = TEAM.filter(p => p.r);
     const word = { Y: 'Yes', M: 'If needed', N: 'No', '-': 'Not asked', O: 'No answer', W: 'No reply yet' };
-    $('#resNote').textContent = 'Everyone who can join, including "if needed", is placed in a session. Not confirmed yet. ' + replied.length + ' of ' + TEAM.length + ' invited colleagues have replied (updated ' + UPDATED + ').';
+    $('#resNote').textContent = 'Both session times are confirmed. ' + replied.length + ' of ' + TEAM.length + ' invited colleagues have replied (updated ' + UPDATED + ').';
     $('#sessions').innerHTML = SESSIONS.map(x => {
       const i = SLOTS.indexOf(x.slot);
       const row = p => { const o = (x.status || {})[p.name], k = o ? o[0] : p.host ? 'Y' : p.r ? p.r[i] : 'W';
@@ -229,7 +231,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
         const look = o ? k : k === 'M' ? 'Y' : k;
         return '<tr><td>' + esc(p.name) + '<small>' + esc(p.country) + '</small></td><td class="t"><b>' + esc(hm(x.slot, p.tz)) + '</b>' + (day(x.slot, p.tz) !== day(x.slot, 'Asia/Taipei') ? '<small>' + esc(day(x.slot, p.tz)) + '</small>' : '') + '</td><td class="t">' + esc(hm(x.slot, 'Asia/Taipei')) + '</td><td class="t">' + esc(hm(x.slot, 'Asia/Riyadh')) + '</td><td><span class="st ' + look + '">' + esc(txt) + '</span>' + (note ? '<small>' + esc(note) + '</small>' : '') + '</td></tr>'; };
       const group = g => '<tr class="reg"><td colspan="5">' + esc(x.people && g === x.title ? 'Thailand' : g) + '</td></tr>' + [HOST].concat(TEAM).filter(p => x.people && g === x.title ? x.people.includes(p.name) : p.region === g).map(row).join('');
-      return '<div class="sess"><h3>' + esc(x.title) + '</h3>' + (x.about ? '<p class="hint">' + esc(x.about) + '</p>' : '') + three(x.slot, tz) +
+      return '<div class="sess"><h3>' + esc(x.title) + '<span class="tag">Confirmed</span></h3>' + (x.about ? '<p class="hint">' + esc(x.about) + '</p>' : '') + three(x.slot, tz) +
         '<p class="meet"><a class="btn primary" href="' + MEET + '" target="_blank" rel="noopener">Join on Google Meet</a><span>' + esc(MEET.replace('https://', '')) + '</span></p>' +
         '<table class="ppl"><thead><tr><th>Name</th><th>Local time</th><th>Taiwan</th><th>Saudi Arabia</th><th>Can join</th></tr></thead><tbody>' + [HOST.region].concat(x.people ? [x.title] : x.regions).map(group).join('') + '</tbody></table>' +
         (!x.backup ? '</div>' : '<p class="back"><b>Backup:</b> Taiwan ' + esc(label(x.backup, 'Asia/Taipei')) + ' · Saudi Arabia ' + esc(label(x.backup, 'Asia/Riyadh')) + ' · your local time ' + esc(label(x.backup, tz)) + '</p></div>');
@@ -256,9 +258,8 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
           SLOTS.map((s, i) => { const k = p.r ? p.r[i] : 'W'; return '<td' + cls(s) + '><span class="st ' + k + '">' + short[k] + '</span><small>' + (day(s, p.tz) !== day(s, 'Asia/Taipei') ? '+1 day ' : '') + hm(s, p.tz) + '</small></td>'; }).join('') + '</tr>').join('')).join('') +
       '</tbody><tfoot><tr><th scope="row">Total<small>yes + if needed</small></th>' + SLOTS.map((s, i) => { const c = k => replied.filter(p => p.r[i] === k).length; return '<td' + cls(s) + '>' + c('Y') + ' + ' + c('M') + '</td>'; }).join('') + '</tr></tfoot></table>';
     const notes = TEAM.filter(p => p.note).map(p => p.name + ': ' + p.note.charAt(0).toLowerCase() + p.note.slice(1) + '.');
-    const un = TEAM.filter(p => p.r.includes('-')).map(p => p.name + ': availability on 23 Dec still to be checked.');
     const wait = TEAM.filter(p => !p.r).map(p => p.name);
-    $('#planNotes').innerHTML = notes.concat(un).map(esc).join('<br>') + (wait.length ? '<br>Still waiting for: ' + esc(wait.join(', ')) + '.' : '');
+    $('#planNotes').innerHTML = notes.map(p => esc(p) + '<br>').join('') + (wait.length ? 'Still waiting for: ' + esc(wait.join(', ')) + '.' : '');
   }
 
   function text() {
