@@ -74,7 +74,7 @@ window.PEACE_I18N = {
     role_pi: 'Co-Principal Investigator',
     role_nc: 'National Coordinator',
     cs_join_h3: 'Join as a national lead',
-    cs_join_p: 'We are actively expanding the consortium. Coordinator positions are open in:',
+    cs_join_p: 'We are actively expanding the consortium. If you would like to coordinate PEACE in your country, we would love to hear from you.',
     cs_join_btn: 'Contact the PI to collaborate',
 
     dh_kicker: 'Recruitment',
@@ -195,7 +195,7 @@ window.PEACE_I18N = {
     role_pi: '共同主持人',
     role_nc: '國家協調人',
     cs_join_h3: '以國家牽頭人身分加入',
-    cs_join_p: '本研究持續擴展國際合作網絡，以下國家的協調人職缺開放中：',
+    cs_join_p: '本研究持續擴展國際合作網絡。若您有意在所屬國家擔任 PEACE 協調人，歡迎與我們聯繫。',
     cs_join_btn: '聯繫主持人洽談合作',
 
     dh_kicker: '收案',
