@@ -58,7 +58,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
 .grid tbody th small,.grid td small,.grid tfoot small{display:block;color:var(--muted);font-weight:400;font-size:12px}
 .grid .reg th{color:var(--teal);font-weight:700;padding-top:14px}
 .grid .pick{background:#eaf4f3}
-.grid .st{font-size:12px;padding:1px 6px;white-space:nowrap}.grid .st.W{padding:0}
+.grid .st{font-size:12px;padding:1px 6px;white-space:nowrap}.grid .st.W,.grid .st.O{padding:0}
 .grid tfoot td,.grid tfoot th{font-weight:700;border-bottom:0}
 .tag{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--teal);border-radius:5px;padding:0 6px;margin-bottom:3px}
 .back{margin:10px 0 0;font-size:14px;color:var(--muted)}
@@ -78,7 +78,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
 .ppl .reg td{font-weight:700;color:var(--teal);font-size:13px;padding:14px 0 5px}
 .ppl .t{white-space:nowrap;font-variant-numeric:tabular-nums}
 .st{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 8px}
-.st.Y{color:#14603a;background:#d5ecdf}.st.M{color:#7a4d0c;background:#fbeed3}.st.O{color:#7a4d0c;background:#fbeed3}.st.N{color:#475569;background:#e2e8f0}
+.st.Y{color:#14603a;background:#d5ecdf}.st.M{color:#7a4d0c;background:#fbeed3}.st.O{color:var(--muted);font-weight:600;padding-left:0}.st.N{color:#475569;background:#e2e8f0}
 .st.W{color:var(--muted);font-weight:600;padding-left:0}
 @media(max-width:520px){.three b{font-size:15px}.three div{padding:8px}}
 :focus-visible{outline:3px solid #7ec8e3;outline-offset:2px}
@@ -159,7 +159,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
   const SLOTS = [];
   DAYS.forEach(d => { SLOTS.push(d + 'T07:00:00Z'); SLOTS.push(d + 'T14:00:00Z'); });
   /* Replies received by email. One letter per entry in SLOTS, in order:
-     Y = yes, M = if needed, N = no, - = not asked, O = offered another time instead (say which in note). Empty string = no reply yet. */
+     Y = yes, M = if needed, N = no, - = not asked, O = no answer for this slot (agreed to another one by email). Empty string = no reply yet. */
   const UPDATED = '16 December 2026';
   const TEAM = [
     { region: 'Asia-Pacific', name: 'Chen-Ling Tang', country: 'Taiwan', tz: 'Asia/Taipei', r: 'NYNMYNMY' },
@@ -167,8 +167,8 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
     { region: 'Asia-Pacific', name: 'Hideharu Tanaka', country: 'Japan', tz: 'Asia/Tokyo', r: '' },
     { region: 'Asia-Pacific', name: 'Sarah Karim', country: 'Malaysia', tz: 'Asia/Kuala_Lumpur', r: '' },
     { region: 'Asia-Pacific', name: 'Gayathri Devi Nadarajan', country: 'Singapore', tz: 'Asia/Singapore', r: '' },
-    { region: 'Asia-Pacific', name: 'Chunlanee Sangketchon', country: 'Thailand', tz: 'Asia/Bangkok', r: 'OOOOOOOO', note: 'Offered 22 or 23 Dec, 09:00–12:00 local time (Taiwan 10:00–13:00, Saudi Arabia 05:00–08:00)' },
-    { region: 'Asia-Pacific', name: 'Kylie Kendrick', country: 'Australia', tz: 'Australia/Melbourne', r: '' },
+    { region: 'Asia-Pacific', name: 'Chunlanee Sangketchon', country: 'Thailand', tz: 'Asia/Bangkok', r: 'OOOOYOOO' },
+    { region: 'Asia-Pacific', name: 'Kylie Kendrick', country: 'Australia', tz: 'Australia/Melbourne', r: 'OOOOYOOO' },
     { region: 'Middle East', name: 'Talal Alshammari', country: 'Saudi Arabia', tz: 'Asia/Riyadh', r: '' },
     { region: 'Middle East', name: 'Ala\'a Oteir', country: 'Jordan', tz: 'Asia/Amman', r: 'MNNNYNYN' },
     { region: 'Europe', name: 'Patrick Ristau', country: 'Germany', tz: 'Europe/Berlin', r: 'NNNYMNMM' },
@@ -182,11 +182,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
   const MEET = 'https://meet.google.com/gnb-xmms-okc'; /* same room for all sessions */
   const SESSIONS = [
     { title: 'Session 1: Europe and Americas', slot: '2026-12-21T14:00:00Z', backup: '2026-12-23T14:00:00Z', regions: ['Europe', 'Americas'] },
-    { title: 'Session 2: Asia-Pacific and Middle East', slot: '2026-12-22T07:00:00Z', backup: '2026-12-23T07:00:00Z', regions: ['Asia-Pacific', 'Middle East'],
-      status: { 'Chunlanee Sangketchon': ['M', 'Asked', 'If 14:00 does not suit: Session 3'] } },
-    /* extra session at a time outside the poll, for people who could not make the poll slots */
-    { title: 'Session 3: Thailand', slot: '2026-12-22T04:00:00Z', regions: [], people: ['Chunlanee Sangketchon'], about: 'Held if Session 2 does not suit. Within the 09:00–12:00 window offered.',
-      status: { 'Chunlanee Sangketchon': ['Y', 'Reserved', ''], 'Brett Williams': ['W', 'Optional', ''] } }
+    { title: 'Session 2: Asia-Pacific and Middle East', slot: '2026-12-22T07:00:00Z', backup: '2026-12-23T07:00:00Z', regions: ['Asia-Pacific', 'Middle East'] }
   ];
   const ans = {};
   const $ = s => document.querySelector(s);
@@ -224,7 +220,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
 
   function renderResults() {
     const tz = $('#tz').value, replied = TEAM.filter(p => p.r);
-    const word = { Y: 'Yes', M: 'If needed', N: 'No', '-': 'Not asked', O: 'Other time', W: 'No reply yet' };
+    const word = { Y: 'Yes', M: 'If needed', N: 'No', '-': 'Not asked', O: 'No answer', W: 'No reply yet' };
     $('#resNote').textContent = 'Everyone who can join, including "if needed", is placed in a session. Not confirmed yet. ' + replied.length + ' of ' + TEAM.length + ' invited colleagues have replied (updated ' + UPDATED + ').';
     $('#sessions').innerHTML = SESSIONS.map(x => {
       const i = SLOTS.indexOf(x.slot);
@@ -240,7 +236,7 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
     }).join('');
     const pick = s => SESSIONS.findIndex(x => x.slot === s);
     const cls = s => pick(s) >= 0 ? ' class="pick"' : '';
-    const short = { Y: 'Yes', M: 'If needed', N: 'No', '-': 'Not asked', O: 'Other', W: '—' };
+    const short = { Y: 'Yes', M: 'If needed', N: 'No', '-': 'Not asked', O: '—', W: '—' };
     const allTimes = [...new Set(SLOTS.concat(SESSIONS.map(x => x.slot)))].sort();
     $('#byDate').innerHTML = allTimes.map(s => {
       const i = SLOTS.indexOf(s), extra = i < 0 ? SESSIONS[pick(s)].people : null;
