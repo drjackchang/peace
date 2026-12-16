@@ -132,13 +132,13 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
 
   <section class="card" id="dates">
     <h2 style="font-size:20px;margin-bottom:4px">Who can join on each date</h2>
-    <p class="hint" style="margin:0 0 10px">Everyone who has replied, from all regions, for every proposed time. The two proposed sessions above are marked.</p>
+    <p class="hint" style="margin:0 0 10px">Everyone who has replied, from all regions. The proposed sessions are marked.</p>
     <div id="byDate"></div>
   </section>
 
   <section class="card">
     <h2 style="font-size:20px;margin-bottom:4px">Planning table: who can make which slot</h2>
-    <p class="hint" style="margin:0 0 10px">Each cell shows the person's reply and the time where they are. Shaded columns are the two proposed sessions. On a phone, swipe sideways.</p>
+    <p class="hint" style="margin:0 0 10px">Each cell shows the person's reply and the time where they are. Shaded columns are Sessions 1 and 2. On a phone, swipe sideways.</p>
     <div id="results" class="scroll" tabindex="0" role="region" aria-label="Planning table"></div>
     <p class="hint" id="planNotes"></p>
   </section>
@@ -176,13 +176,17 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
     { region: 'Europe', name: 'Philipp Dahlmann', country: 'Switzerland', tz: 'Europe/Zurich', r: '' },
     { region: 'Europe', name: 'Attila Pandur', country: 'Hungary', tz: 'Europe/Budapest', r: '' },
     { region: 'Americas', name: 'Justin Hunter', country: 'United States', tz: 'America/Chicago', r: 'MYMYMYMY' },
-    { region: 'Co-PIs (both sessions)', name: 'Brett Williams', country: 'Saudi Arabia', tz: 'Asia/Riyadh', r: 'YYYYYY--' }
+    { region: 'Co-PIs', name: 'Brett Williams', country: 'Saudi Arabia', tz: 'Asia/Riyadh', r: 'YYYYYY--' }
   ];
-  const HOST = { region: 'Co-PIs (both sessions)', name: 'Jack Yu-Tung Chang', country: 'Taiwan', tz: 'Asia/Taipei', host: true };
-  const MEET = 'https://meet.google.com/gnb-xmms-okc'; /* same room for both sessions */
+  const HOST = { region: 'Co-PIs', name: 'Jack Yu-Tung Chang', country: 'Taiwan', tz: 'Asia/Taipei', host: true };
+  const MEET = 'https://meet.google.com/gnb-xmms-okc'; /* same room for all sessions */
   const SESSIONS = [
     { title: 'Session 1: Europe and Americas', slot: '2026-12-21T14:00:00Z', backup: '2026-12-23T14:00:00Z', regions: ['Europe', 'Americas'] },
-    { title: 'Session 2: Asia-Pacific and Middle East', slot: '2026-12-22T07:00:00Z', backup: '2026-12-23T07:00:00Z', regions: ['Asia-Pacific', 'Middle East'] }
+    { title: 'Session 2: Asia-Pacific and Middle East', slot: '2026-12-22T07:00:00Z', backup: '2026-12-23T07:00:00Z', regions: ['Asia-Pacific', 'Middle East'],
+      status: { 'Chunlanee Sangketchon': ['M', 'Asked', 'If 14:00 does not suit: Session 3'] } },
+    /* extra session at a time outside the poll, for people who could not make the poll slots */
+    { title: 'Session 3: Thailand', slot: '2026-12-22T04:00:00Z', regions: [], people: ['Chunlanee Sangketchon'], about: 'Held if Session 2 does not suit. Within the 09:00–12:00 window offered.',
+      status: { 'Chunlanee Sangketchon': ['Y', 'Reserved', ''], 'Brett Williams': ['W', 'Optional', ''] } }
   ];
   const ans = {};
   const $ = s => document.querySelector(s);
@@ -221,26 +225,32 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
   function renderResults() {
     const tz = $('#tz').value, replied = TEAM.filter(p => p.r);
     const word = { Y: 'Yes', M: 'If needed', N: 'No', '-': 'Not asked', O: 'Other time', W: 'No reply yet' };
-    $('#resNote').textContent = 'Proposed grouping by time zone, not confirmed yet. ' + replied.length + ' of ' + TEAM.length + ' invited colleagues have replied (updated ' + UPDATED + ').';
+    $('#resNote').textContent = 'Everyone who can join, including "if needed", is placed in a session. Not confirmed yet. ' + replied.length + ' of ' + TEAM.length + ' invited colleagues have replied (updated ' + UPDATED + ').';
     $('#sessions').innerHTML = SESSIONS.map(x => {
       const i = SLOTS.indexOf(x.slot);
-      const row = p => { const k = p.host ? 'Y' : p.r ? p.r[i] : 'W';
-        return '<tr><td>' + esc(p.name) + '<small>' + esc(p.country) + '</small></td><td class="t"><b>' + esc(hm(x.slot, p.tz)) + '</b>' + (day(x.slot, p.tz) !== day(x.slot, 'Asia/Taipei') ? '<small>' + esc(day(x.slot, p.tz)) + '</small>' : '') + '</td><td class="t">' + esc(hm(x.slot, 'Asia/Taipei')) + '</td><td class="t">' + esc(hm(x.slot, 'Asia/Riyadh')) + '</td><td><span class="st ' + k + '">' + (p.host ? 'Host' : word[k]) + '</span>' + (p.note ? '<small>' + esc(p.note) + '</small>' : '') + '</td></tr>'; };
-      const group = g => '<tr class="reg"><td colspan="5">' + esc(g) + '</td></tr>' + [HOST].concat(TEAM).filter(p => p.region === g).map(row).join('');
-      return '<div class="sess"><h3>' + esc(x.title) + '</h3>' + three(x.slot, tz) +
+      const row = p => { const o = (x.status || {})[p.name], k = o ? o[0] : p.host ? 'Y' : p.r ? p.r[i] : 'W';
+        const txt = o ? o[1] : p.host ? 'Host' : k === 'Y' || k === 'M' ? 'Scheduled' : word[k], note = o ? o[2] : p.note;
+        const look = o ? k : k === 'M' ? 'Y' : k;
+        return '<tr><td>' + esc(p.name) + '<small>' + esc(p.country) + '</small></td><td class="t"><b>' + esc(hm(x.slot, p.tz)) + '</b>' + (day(x.slot, p.tz) !== day(x.slot, 'Asia/Taipei') ? '<small>' + esc(day(x.slot, p.tz)) + '</small>' : '') + '</td><td class="t">' + esc(hm(x.slot, 'Asia/Taipei')) + '</td><td class="t">' + esc(hm(x.slot, 'Asia/Riyadh')) + '</td><td><span class="st ' + look + '">' + esc(txt) + '</span>' + (note ? '<small>' + esc(note) + '</small>' : '') + '</td></tr>'; };
+      const group = g => '<tr class="reg"><td colspan="5">' + esc(x.people && g === x.title ? 'Thailand' : g) + '</td></tr>' + [HOST].concat(TEAM).filter(p => x.people && g === x.title ? x.people.includes(p.name) : p.region === g).map(row).join('');
+      return '<div class="sess"><h3>' + esc(x.title) + '</h3>' + (x.about ? '<p class="hint">' + esc(x.about) + '</p>' : '') + three(x.slot, tz) +
         '<p class="meet"><a class="btn primary" href="' + MEET + '" target="_blank" rel="noopener">Join on Google Meet</a><span>' + esc(MEET.replace('https://', '')) + '</span></p>' +
-        '<table class="ppl"><thead><tr><th>Name</th><th>Local time</th><th>Taiwan</th><th>Saudi Arabia</th><th>Can join</th></tr></thead><tbody>' + [HOST.region].concat(x.regions).map(group).join('') + '</tbody></table>' +
-        '<p class="back"><b>Backup:</b> Taiwan ' + esc(label(x.backup, 'Asia/Taipei')) + ' · Saudi Arabia ' + esc(label(x.backup, 'Asia/Riyadh')) + ' · your local time ' + esc(label(x.backup, tz)) + '</p></div>';
+        '<table class="ppl"><thead><tr><th>Name</th><th>Local time</th><th>Taiwan</th><th>Saudi Arabia</th><th>Can join</th></tr></thead><tbody>' + [HOST.region].concat(x.people ? [x.title] : x.regions).map(group).join('') + '</tbody></table>' +
+        (!x.backup ? '</div>' : '<p class="back"><b>Backup:</b> Taiwan ' + esc(label(x.backup, 'Asia/Taipei')) + ' · Saudi Arabia ' + esc(label(x.backup, 'Asia/Riyadh')) + ' · your local time ' + esc(label(x.backup, tz)) + '</p></div>');
     }).join('');
     const pick = s => SESSIONS.findIndex(x => x.slot === s);
     const cls = s => pick(s) >= 0 ? ' class="pick"' : '';
     const short = { Y: 'Yes', M: 'If needed', N: 'No', '-': 'Not asked', O: 'Other', W: '—' };
-    $('#byDate').innerHTML = SLOTS.map((s, i) => {
-      const who = k => replied.filter(p => p.r[i] === k).map(p => esc(p.name) + ' (' + esc(p.country) + ' ' + hm(s, p.tz) + ')').join(', ');
-      const line = (k, t) => who(k) ? '<dt><span class="st ' + k + '">' + t + '</span></dt><dd>' + who(k) + '</dd>' : '';
+    const allTimes = [...new Set(SLOTS.concat(SESSIONS.map(x => x.slot)))].sort();
+    $('#byDate').innerHTML = allTimes.map(s => {
+      const i = SLOTS.indexOf(s), extra = i < 0 ? SESSIONS[pick(s)].people : null;
+      const one = (p, t) => esc(p.name) + ' (' + esc(p.country) + ' ' + hm(s, p.tz) + t + ')';
+      const who = (k, t) => replied.filter(p => p.r[i] === k).map(p => one(p, t || ''));
+      const can = extra ? TEAM.filter(p => extra.includes(p.name)).map(p => one(p, '')) : who('Y').concat(who('M', ', if needed'));
+      const line = (k, t, names) => names.length ? '<dt><span class="st ' + k + '">' + t + '</span></dt><dd>' + names.join(', ') + '</dd>' : '';
       return '<div class="dt' + (pick(s) >= 0 ? ' pick' : '') + '"><h3>' + esc(day(s, 'Asia/Taipei')) + (pick(s) >= 0 ? '<span class="tag">Session ' + (pick(s) + 1) + '</span>' : '') + '</h3>' +
         '<p class="tm">Taiwan <b>' + hm(s, 'Asia/Taipei') + '</b> · Saudi Arabia <b>' + hm(s, 'Asia/Riyadh') + '</b> · your local time <b>' + (day(s, tz) !== day(s, 'Asia/Taipei') ? esc(day(s, tz)) + ' ' : '') + hm(s, tz) + '</b></p>' +
-        '<dl>' + line('Y', 'Yes') + line('M', 'If needed') + line('N', 'No') + line('O', 'Other') + line('-', 'Not asked') + '</dl></div>';
+        '<dl>' + line('Y', 'Can join', can) + (extra ? '' : line('N', 'No', who('N')) + line('-', 'Not asked', who('-'))) + '</dl></div>';
     }).join('');
     const regions = [HOST.region].concat(...SESSIONS.map(x => x.regions));
     $('#results').innerHTML = '<table class="grid"><thead><tr><th scope="col">Taiwan (bold)<br>Saudi Arabia</th>' +
