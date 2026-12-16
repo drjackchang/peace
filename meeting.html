@@ -191,7 +191,9 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
     }).join('');
   }
 
-  const three = (s, tz) => '<div class="three"><div><small>Your time</small><b>' + esc(label(s, tz)) + '</b></div>' +
+  const hm = (iso, tz) => fmt(iso, tz, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const day = (iso, tz) => fmt(iso, tz, { weekday: 'short', day: 'numeric', month: 'short' });
+  const three = (s, tz) => '<div class="three"><div><small>Your local time</small><b>' + esc(label(s, tz)) + '</b></div>' +
     '<div class="lead"><small>Taiwan</small><b>' + esc(label(s, 'Asia/Taipei')) + '</b></div>' +
     '<div class="lead"><small>Saudi Arabia</small><b>' + esc(label(s, 'Asia/Riyadh')) + '</b></div></div>';
 
@@ -202,11 +204,11 @@ pre{white-space:pre-wrap;background:#f0f3f7;border-radius:8px;padding:12px;font-
     $('#sessions').innerHTML = SESSIONS.map(x => {
       const i = SLOTS.indexOf(x.slot);
       const row = p => { const k = p.host ? 'Y' : p.r ? p.r[i] : 'W';
-        return '<tr><td>' + esc(p.name) + '<small>' + esc(p.country) + '</small></td><td class="t">' + esc(label(x.slot, p.tz)) + '</td><td><span class="st ' + k + '">' + (p.host ? 'Host' : word[k]) + '</span>' + (p.note ? '<small>' + esc(p.note) + '</small>' : '') + '</td></tr>'; };
-      const group = g => '<tr class="reg"><td colspan="3">' + esc(g) + '</td></tr>' + [HOST].concat(TEAM).filter(p => p.region === g).map(row).join('');
+        return '<tr><td>' + esc(p.name) + '<small>' + esc(p.country) + '</small></td><td class="t"><b>' + esc(hm(x.slot, p.tz)) + '</b>' + (day(x.slot, p.tz) !== day(x.slot, 'Asia/Taipei') ? '<small>' + esc(day(x.slot, p.tz)) + '</small>' : '') + '</td><td class="t">' + esc(hm(x.slot, 'Asia/Taipei')) + '</td><td class="t">' + esc(hm(x.slot, 'Asia/Riyadh')) + '</td><td><span class="st ' + k + '">' + (p.host ? 'Host' : word[k]) + '</span>' + (p.note ? '<small>' + esc(p.note) + '</small>' : '') + '</td></tr>'; };
+      const group = g => '<tr class="reg"><td colspan="5">' + esc(g) + '</td></tr>' + [HOST].concat(TEAM).filter(p => p.region === g).map(row).join('');
       return '<div class="sess"><h3>' + esc(x.title) + '</h3>' + three(x.slot, tz) +
         '<p class="meet"><a class="btn primary" href="' + MEET + '" target="_blank" rel="noopener">Join on Google Meet</a><span>' + esc(MEET.replace('https://', '')) + '</span></p>' +
-        '<table class="ppl"><thead><tr><th>Name</th><th>Their local time</th><th>Can join</th></tr></thead><tbody>' + [HOST.region].concat(x.regions).map(group).join('') + '</tbody></table></div>';
+        '<table class="ppl"><thead><tr><th>Name</th><th>Local time</th><th>Taiwan</th><th>Saudi Arabia</th><th>Can join</th></tr></thead><tbody>' + [HOST.region].concat(x.regions).map(group).join('') + '</tbody></table></div>';
     }).join('');
     $('#results').innerHTML = SLOTS.map((s, i) => {
       const c = k => replied.filter(p => p.r[i] === k).length;
